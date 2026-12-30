@@ -15,6 +15,7 @@ const ASSETS = [
   './jeongcheogi-silgi.html',
   './jeongcheogi-silgi-mock.html',
   './network-silgi.html',
+  './haptic.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -31,11 +32,11 @@ self.addEventListener('install', (e) => {
   );
 });
 
-// 활성화 : 옛 판 캐시를 지운다
+// 활성화 : 옛 판 캐시를 지운다 (같은 주소를 쓰는 다른 앱의 저장분은 건드리지 않는다)
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('hub-') && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
